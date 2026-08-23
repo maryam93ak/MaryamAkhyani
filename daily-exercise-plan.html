@@ -1,0 +1,783 @@
+<title>The No-Decision Plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;600;700;800&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #eef0ea;
+    --paper-raised: #f8f9f4;
+    --paper-sunken: #e4e7dd;
+    --ink: #1b2420;
+    --ink-soft: #4b564c;
+    --ink-faint: #7c8779;
+    --line: #d6dbcf;
+    --line-strong: #c1c8b8;
+
+    --habit: #a5701e;
+    --habit-ink: #7a5416;
+    --habit-soft: #f1e4c9;
+    --strength: #9b4126;
+    --strength-ink: #7e341e;
+    --strength-soft: #f2ded4;
+    --flex: #2a655b;
+    --flex-ink: #1f4d45;
+    --flex-soft: #dbe9e3;
+
+    --shadow: 0 1px 2px rgba(27,36,32,0.06), 0 6px 20px -8px rgba(27,36,32,0.15);
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #161b16;
+      --paper-raised: #1e241e;
+      --paper-sunken: #10140f;
+      --ink: #edefe6;
+      --ink-soft: #b6c0b0;
+      --ink-faint: #7d8a77;
+      --line: #333b30;
+      --line-strong: #444e3f;
+
+      --habit: #e3ac52;
+      --habit-ink: #f0c884;
+      --habit-soft: rgba(227,172,82,0.14);
+      --strength: #e2825e;
+      --strength-ink: #eda78c;
+      --strength-soft: rgba(226,130,94,0.14);
+      --flex: #5cb5a1;
+      --flex-ink: #8fd0c1;
+      --flex-soft: rgba(92,181,161,0.14);
+
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 28px -10px rgba(0,0,0,0.55);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #161b16;
+    --paper-raised: #1e241e;
+    --paper-sunken: #10140f;
+    --ink: #edefe6;
+    --ink-soft: #b6c0b0;
+    --ink-faint: #7d8a77;
+    --line: #333b30;
+    --line-strong: #444e3f;
+
+    --habit: #e3ac52;
+    --habit-ink: #f0c884;
+    --habit-soft: rgba(227,172,82,0.14);
+    --strength: #e2825e;
+    --strength-ink: #eda78c;
+    --strength-soft: rgba(226,130,94,0.14);
+    --flex: #5cb5a1;
+    --flex-ink: #8fd0c1;
+    --flex-soft: rgba(92,181,161,0.14);
+
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 28px -10px rgba(0,0,0,0.55);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Karla", ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--habit-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--flex);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--habit-ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--habit);
+  }
+  h1 {
+    font-family: "Big Shoulders", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--strength-ink);
+  }
+  .dek {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  /* ---------- Generic section rhythm ---------- */
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .kicker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-family: "Big Shoulders", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .section-lede {
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 28px;
+  }
+  h3 {
+    font-family: "Big Shoulders", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.25em; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 700; }
+
+  /* ---------- TL;DR callout ---------- */
+  .tldr {
+    background: var(--paper-raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 26px 26px 22px;
+    box-shadow: var(--shadow);
+  }
+  .tldr .kicker { color: var(--habit-ink); }
+  .tldr ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+  .tldr li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    margin: 0;
+  }
+  .tldr .num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 600;
+    color: var(--habit-ink);
+    background: var(--habit-soft);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .tldr b { display: block; }
+
+  /* ---------- Stat row ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 24px 0 8px;
+  }
+  .stat {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 16px 14px;
+  }
+  .stat .n {
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1;
+    color: var(--strength-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .d { font-size: 0.85rem; color: var(--ink-soft); margin-top: 4px; }
+
+  /* ---------- Pillar cards ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+  .pillar {
+    border-radius: var(--radius);
+    padding: 20px 20px 18px;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    border-top: 3px solid var(--c);
+  }
+  .pillar.habit { --c: var(--habit); }
+  .pillar.strength { --c: var(--strength); }
+  .pillar.flex { --c: var(--flex); }
+  .pillar .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .pillar h3 { margin-bottom: 8px; }
+  .pillar p:last-child { margin-bottom: 0; }
+  .pillar .dose {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- App comparison table ---------- */
+  .table-scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; background: var(--paper-raised); }
+  caption { text-align: left; padding: 12px 16px 0; font-size: 0.85rem; color: var(--ink-faint); }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 0.93rem; vertical-align: top; }
+  thead th {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    background: var(--paper-sunken);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.app { font-weight: 700; font-family: "Big Shoulders", sans-serif; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.01em; }
+  .yes { color: var(--flex-ink); font-weight: 600; }
+  .partial { color: var(--habit-ink); font-weight: 600; }
+  .no { color: var(--ink-faint); }
+
+  .verdict {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background: var(--strength-soft);
+    border-left: 3px solid var(--strength);
+    border-radius: 0 10px 10px 0;
+  }
+  .verdict .kicker { color: var(--strength-ink); margin-bottom: 6px; }
+  .verdict p:last-child { margin-bottom: 0; }
+
+  /* ---------- Path cards ---------- */
+  .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .path {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+  }
+  .path .kicker { margin-bottom: 4px; }
+  .path h3 { margin-bottom: 4px; }
+  .path .sub { color: var(--ink-faint); font-size: 0.88rem; margin-bottom: 14px; }
+  .path ol { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  .path ol li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.94rem;
+  }
+  .path ol li::before {
+    content: counter(step);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- Phase timeline ---------- */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .phase {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .phase:first-child { border-top: none; }
+  .phase .when {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    padding-top: 3px;
+  }
+  .phase .when b {
+    display: block;
+    font-family: "Big Shoulders", sans-serif;
+    font-size: 1.7rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .phase h3 { margin-bottom: 6px; }
+  .phase .goal {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .phase.p1 .goal { background: var(--habit-soft); color: var(--habit-ink); }
+  .phase.p2 .goal { background: var(--strength-soft); color: var(--strength-ink); }
+  .phase.p3 .goal { background: var(--flex-soft); color: var(--flex-ink); }
+
+  /* ---------- Weekly grid ---------- */
+  .week-scroll { overflow-x: auto; }
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(118px, 1fr));
+    gap: 10px;
+    min-width: 780px;
+    margin: 20px 0;
+  }
+  .day {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 12px 14px;
+    min-height: 150px;
+  }
+  .day .dname {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+  .day .what { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .day .len { font-size: 0.82rem; color: var(--ink-soft); }
+  .day.rest { background: transparent; border-style: dashed; }
+  .day.rest .what { color: var(--ink-faint); font-weight: 600; }
+  .day.st { border-left: 3px solid var(--strength); }
+  .day.fx { border-left: 3px solid var(--flex); }
+
+  /* ---------- Details / exercise lists ---------- */
+  details {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 4px 18px;
+    margin-bottom: 12px;
+  }
+  details[open] { padding-bottom: 16px; }
+  summary {
+    cursor: pointer;
+    padding: 14px 0;
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.2rem;
+    color: var(--ink-faint);
+    transition: transform 0.15s ease;
+  }
+  details[open] summary::after { content: "\2212"; }
+  .exlist { display: grid; gap: 8px; margin-top: 4px; }
+  .exrow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.93rem;
+    align-items: baseline;
+  }
+  .exrow:first-child { border-top: none; }
+  .exrow .dose { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Tactics list ---------- */
+  .tactics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .tactic { padding: 16px 18px; background: var(--paper-raised); border: 1px solid var(--line); border-radius: 10px; }
+  .tactic .t { font-weight: 700; margin-bottom: 4px; }
+  .tactic p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* ---------- Checklist ---------- */
+  .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .checklist li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .checklist .box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 5px;
+    margin-top: 2px;
+  }
+
+  /* ---------- Footer / sources ---------- */
+  footer { padding: 40px 0 72px; }
+  footer .kicker { margin-bottom: 14px; }
+  .sources { columns: 2; column-gap: 32px; font-size: 0.84rem; color: var(--ink-faint); }
+  .sources li { margin-bottom: 8px; break-inside: avoid; }
+  .sources a { color: var(--ink-soft); }
+  footer .note { margin-top: 28px; font-size: 0.85rem; color: var(--ink-faint); max-width: 60ch; }
+
+  @media (max-width: 600px) {
+    header.hero { padding: 44px 0 32px; }
+    section { padding: 36px 0; }
+    .sources { columns: 1; }
+    .phase { grid-template-columns: 1fr; gap: 6px; }
+    .phase .when { display: flex; align-items: baseline; gap: 8px; }
+    .phase .when b { margin-bottom: 0; font-size: 1.3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Personal training plan · researched Aug 2026</p>
+    <h1>Automate the<br><em>habit.</em> Then earn<br>the strength and<br>the range.</h1>
+    <p class="dek">You don't need a better workout. You need to stop deciding one every morning. Here's what the research says about building an exercise habit that sticks, which iOS apps actually remove the daily thinking, and the exact plan to run if you'd rather skip the apps entirely.</p>
+  </header>
+
+  <section id="tldr">
+    <div class="tldr">
+      <p class="kicker">If you only read one box</p>
+      <ol>
+        <li><span class="num">1</span><div><b>Weeks 1–3 — habit only.</b> 10 minutes, same time, same trigger, every day. Ignore results. The only job is showing up.</div></li>
+        <li><span class="num">2</span><div><b>Weeks 4–8 — add real structure.</b> 3 strength days + 3 flexibility days a week, laid out below, no thinking required.</div></li>
+        <li><span class="num">3</span><div><b>No single iOS app covers all three well.</b> On Apple Watch, run <b>Apple Fitness+</b>'s built-in habit programs. Off Apple Watch, pair <b>Fitbod</b> (strength autopilot) + <b>StretchIt</b> (flexibility autopilot) + <b>Streaks</b> (the habit lock). Details below, plus the full manual plan if you'd rather use neither.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="science">
+    <p class="kicker">The research</p>
+    <h2>Why consistency beats intensity</h2>
+    <p class="section-lede">Every part of this plan is built around one finding: for someone starting from zero, adherence matters more than any workout's quality. The habits that survive year one are the ones that started embarrassingly small.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">66</div><div class="d">average days for a new habit to become automatic (UCL)</div></div>
+      <div class="stat"><div class="n">3&times;</div><div class="d">higher 1-year adherence starting moderate vs. starting intense</div></div>
+      <div class="stat"><div class="n">73%</div><div class="d">of habits relying on motivation alone fail within 30 days</div></div>
+      <div class="stat"><div class="n">2.3&times;</div><div class="d">higher success rate for process goals ("do it 3x/week") over outcome goals</div></div>
+    </div>
+    <p>The practical translation: for the first few weeks, the bar for success is a checkmark, not a personal record. A 10-minute session you actually do beats a 45-minute plan you skip.</p>
+  </section>
+
+  <section id="pillars">
+    <p class="kicker">The minimum effective dose</p>
+    <h2>What the evidence says you actually need</h2>
+    <p class="section-lede">Good news: the amount of strength and flexibility work required to make real progress is smaller than most apps and influencers imply. The plan below is built to these numbers, not padded past them.</p>
+    <div class="pillars">
+      <div class="pillar habit">
+        <div class="tag">Pillar 1</div>
+        <h3>Habit</h3>
+        <p>Anchor the session to something you already do daily (habit stacking), keep it at a fixed time, and track it as pass/fail.</p>
+        <div class="dose">Fixed daily window &rarr; 68% more consistent than a floating one.</div>
+      </div>
+      <div class="pillar strength">
+        <div class="tag">Pillar 2</div>
+        <h3>Strength</h3>
+        <p>Full-body, compound movements, at least twice a week per muscle group. Beginners respond to as little as one set per exercise.</p>
+        <div class="dose">2&times;/week minimum &middot; build toward 10+ sets/muscle/week over months</div>
+      </div>
+      <div class="pillar flex">
+        <div class="tag">Pillar 3</div>
+        <h3>Flexibility</h3>
+        <p>Total weekly volume matters more than any single session. Frequency and consistency outperform duration and intensity.</p>
+        <div class="dose">5&ndash;10 min per muscle group/week &middot; 30-sec holds &middot; 3&ndash;4 sessions</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <p class="kicker">iOS app research</p>
+    <h2>Is there one app that does all three?</h2>
+    <p class="section-lede">Short answer: not really. Habit-automation, serious strength programming, and dedicated flexibility work each pull an app in a different direction, so the strongest option in one pillar is usually the weakest in another.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>Compared against the three pillars above, iOS App Store, August 2026.</caption>
+        <thead>
+          <tr><th>App</th><th>Habit autopilot</th><th>Strength</th><th>Flexibility</th><th>Price</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="app">Apple Fitness+</td>
+            <td class="yes">Strong &mdash; multi-week done-for-you programs, Watch rings &amp; badges</td>
+            <td class="partial">Good &mdash; guided strength sessions, not progressive-overload tracking</td>
+            <td class="partial">Good &mdash; yoga &amp; mobility flows built in</td>
+            <td>$9.99/mo (or Apple One)</td>
+            <td>Apple Watch owners who want zero setup</td>
+          </tr>
+          <tr>
+            <td class="app">Fitbod</td>
+            <td class="no">Weak &mdash; no streaks or habit layer</td>
+            <td class="yes">Best-in-class &mdash; AI auto-builds &amp; progresses every session</td>
+            <td class="partial">Fair &mdash; mobility/stretch add-ons exist, not the focus</td>
+            <td>$12.99&ndash;15.99/mo</td>
+            <td>Serious, thoughtless strength progression</td>
+          </tr>
+          <tr>
+            <td class="app">StretchIt</td>
+            <td class="no">Weak &mdash; standalone, no cross-pillar tracking</td>
+            <td class="no">None</td>
+            <td class="yes">Best-in-class &mdash; gamified, tracks joint range over time</td>
+            <td>~$14.99/mo</td>
+            <td>Real, measurable flexibility gains</td>
+          </tr>
+          <tr>
+            <td class="app">Centr</td>
+            <td class="partial">Fair &mdash; structured programs, coach-led</td>
+            <td class="partial">Good &mdash; solid coached strength blocks</td>
+            <td class="partial">Fair &mdash; yoga/mobility sessions included</td>
+            <td>~$29.99/mo</td>
+            <td>One coached program covering everything, at a cost</td>
+          </tr>
+          <tr>
+            <td class="app">Streaks</td>
+            <td class="yes">Best-in-class &mdash; the purest habit-lock on iOS</td>
+            <td class="no">None &mdash; no workout content</td>
+            <td class="no">None &mdash; no workout content</td>
+            <td>$5.99 one-time</td>
+            <td>Bolting a streak onto any of the above</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="verdict">
+      <p class="kicker">Verdict</p>
+      <p>Nothing on the App Store is a genuine 3-in-1. The realistic choice is between one app that's good enough at all three with almost no setup (<b>Apple Fitness+</b>), or two specialist apps stitched together with a dedicated habit-lock (<b>Fitbod + StretchIt + Streaks</b>) for noticeably better strength and flexibility outcomes at the cost of more moving parts.</p>
+    </div>
+  </section>
+
+  <section id="paths">
+    <p class="kicker">Pick one</p>
+    <h2>Two ways to remove the daily decision</h2>
+    <div class="paths">
+      <div class="path">
+        <p class="kicker" style="color:var(--habit-ink)">Path A &middot; simplest</p>
+        <h3>Apple Fitness+</h3>
+        <p class="sub">Best if you have (or will get) an Apple Watch. One subscription, one app, done-for-you scheduling.</p>
+        <ol>
+          <li>Subscribe to Fitness+ in the Fitness app; it's included if you already have Apple One.</li>
+          <li>Weeks 1&ndash;3: queue <b>"Strength Basics in 3 Weeks"</b> &mdash; three short sessions/week that teach the core lifts.</li>
+          <li>Run <b>"Build a Yoga Habit in 4 Weeks"</b> in parallel &mdash; two 10-minute flows a week, on your off days.</li>
+          <li>Week 4+: move to <b>"Back-to-Back Strength and HIIT"</b> and keep the yoga habit program running on repeat.</li>
+          <li>Let Activity rings and streak badges on your Watch be the only "tracking" you do.</li>
+        </ol>
+      </div>
+      <div class="path">
+        <p class="kicker" style="color:var(--strength-ink)">Path B &middot; stronger results</p>
+        <h3>Fitbod + StretchIt + Streaks</h3>
+        <p class="sub">Best if you want real progressive overload and measurable flexibility gains, and don't mind three apps.</p>
+        <ol>
+          <li>Set up Fitbod once: goals, equipment, injury history. It auto-builds every strength session after that &mdash; you just show up and follow the screen.</li>
+          <li>Set up StretchIt once with your target areas (hips, hamstrings, shoulders). Follow its scheduled flexibility sessions.</li>
+          <li>Buy Streaks ($5.99, one time) and create one habit: "Move today" &mdash; checked off whether it was a Fitbod or StretchIt session.</li>
+          <li>All three sync to Apple Health, so your Watch rings still fill in automatically.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="fromscratch">
+    <p class="kicker">No apps required</p>
+    <h2>The from-scratch plan</h2>
+    <p class="section-lede">If you'd rather not pay for anything, here is the entire plan, pre-decided. Follow the phase you're in; you never have to plan a session again.</p>
+
+    <div class="timeline">
+      <div class="phase p1">
+        <div class="when"><b>Wk<br>1&ndash;3</b>habit only</div>
+        <div>
+          <span class="goal">Goal: show up daily</span>
+          <h3>Phase 1 &mdash; Lock the habit</h3>
+          <p>Same 10 minutes, same time, every day &mdash; anchored right after an existing routine (coffee, brushing teeth, getting home). No progression, no missed-day guilt spirals: just the rep of doing it.</p>
+        </div>
+      </div>
+      <div class="phase p2">
+        <div class="when"><b>Wk<br>4&ndash;8</b>build structure</div>
+        <div>
+          <span class="goal">Goal: real strength + flexibility volume</span>
+          <h3>Phase 2 &mdash; Add the two pillars</h3>
+          <p>Once the daily session is automatic, split it into a proper 6-day week: three strength days, three flexibility days, one rest day. Still fully scripted &mdash; see the weekly grid below.</p>
+        </div>
+      </div>
+      <div class="phase p3">
+        <div class="when"><b>Wk<br>9+</b>progress</div>
+        <div>
+          <span class="goal">Goal: get measurably stronger &amp; looser</span>
+          <h3>Phase 3 &mdash; Progressive overload</h3>
+          <p>Same schedule, rising demand: add reps or weight when a set gets easy, extend stretch holds toward 45&ndash;60 seconds. Add a 4th strength day only after 8&ndash;12 consistent weeks.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px;">Phase 1 &mdash; the daily 10 minutes</h3>
+    <details open>
+      <summary>Full-body circuit + cooldown</summary>
+      <div class="exlist">
+        <div class="exrow"><span>3 rounds: bodyweight squats</span><span class="dose">10 reps</span></div>
+        <div class="exrow"><span>3 rounds: push-ups (knees or wall if needed)</span><span class="dose">5&ndash;8 reps</span></div>
+        <div class="exrow"><span>3 rounds: plank hold</span><span class="dose">20 sec</span></div>
+        <div class="exrow"><span>3 rounds: glute bridges</span><span class="dose">10 reps</span></div>
+        <div class="exrow"><span>Cooldown: hamstring, hip flexor, chest, calves</span><span class="dose">30 sec ea.</span></div>
+      </div>
+    </details>
+
+    <h3 style="margin-top:32px;">Phase 2 &mdash; the weekly grid</h3>
+    <p class="section-lede" style="margin-bottom:8px;">Six scripted days. Scroll to see the full week on smaller screens.</p>
+    <div class="week-scroll">
+      <div class="week">
+        <div class="day st"><div class="dname">Mon</div><div class="what">Strength A</div><div class="len">20 min + 5 min cooldown</div></div>
+        <div class="day fx"><div class="dname">Tue</div><div class="what">Flexibility flow</div><div class="len">15&ndash;20 min</div></div>
+        <div class="day st"><div class="dname">Wed</div><div class="what">Strength B</div><div class="len">20 min + 5 min cooldown</div></div>
+        <div class="day fx"><div class="dname">Thu</div><div class="what">Flexibility or walk</div><div class="len">15&ndash;20 min</div></div>
+        <div class="day st"><div class="dname">Fri</div><div class="what">Strength A / B</div><div class="len">20 min + 5 min cooldown</div></div>
+        <div class="day fx"><div class="dname">Sat</div><div class="what">Long flexibility</div><div class="len">25&ndash;30 min</div></div>
+        <div class="day rest"><div class="dname">Sun</div><div class="what">Rest</div><div class="len">optional walk</div></div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Strength A &mdash; full body</summary>
+      <div class="exlist">
+        <div class="exrow"><span>Goblet or bodyweight squat</span><span class="dose">3 &times; 10&ndash;12</span></div>
+        <div class="exrow"><span>Push-up (progress toward full)</span><span class="dose">3 &times; 8&ndash;12</span></div>
+        <div class="exrow"><span>Bent-over row (band or dumbbell)</span><span class="dose">3 &times; 10&ndash;12</span></div>
+        <div class="exrow"><span>Glute bridge / hip hinge</span><span class="dose">3 &times; 12</span></div>
+        <div class="exrow"><span>Plank</span><span class="dose">3 &times; 30&ndash;45 sec</span></div>
+      </div>
+    </details>
+    <details>
+      <summary>Strength B &mdash; full body</summary>
+      <div class="exlist">
+        <div class="exrow"><span>Reverse lunge</span><span class="dose">3 &times; 10 ea. leg</span></div>
+        <div class="exrow"><span>Overhead press (band or dumbbell)</span><span class="dose">3 &times; 10&ndash;12</span></div>
+        <div class="exrow"><span>Band pull-apart or lat pulldown</span><span class="dose">3 &times; 12&ndash;15</span></div>
+        <div class="exrow"><span>Romanian deadlift (dumbbell)</span><span class="dose">3 &times; 10&ndash;12</span></div>
+        <div class="exrow"><span>Side plank</span><span class="dose">3 &times; 20&ndash;30 sec ea.</span></div>
+      </div>
+    </details>
+    <details>
+      <summary>Flexibility flow &mdash; full body</summary>
+      <div class="exlist">
+        <div class="exrow"><span>Hip flexor lunge stretch</span><span class="dose">30&ndash;45 sec ea.</span></div>
+        <div class="exrow"><span>Hamstring forward fold</span><span class="dose">30&ndash;45 sec</span></div>
+        <div class="exrow"><span>Thoracic spine rotation</span><span class="dose">30 sec ea.</span></div>
+        <div class="exrow"><span>Shoulder / chest opener</span><span class="dose">30&ndash;45 sec</span></div>
+        <div class="exrow"><span>90/90 hip stretch</span><span class="dose">30&ndash;45 sec ea.</span></div>
+        <div class="exrow"><span>Calf stretch</span><span class="dose">30 sec ea.</span></div>
+        <div class="exrow"><span>Child's pose</span><span class="dose">45&ndash;60 sec</span></div>
+        <div class="exrow"><span style="color:var(--ink-faint)">Run the list twice on the Saturday long session.</span><span class="dose"></span></div>
+      </div>
+    </details>
+
+    <h3 style="margin-top:32px;">Phase 3 &mdash; how to progress</h3>
+    <div class="exlist" style="margin-bottom:20px;">
+      <div class="exrow"><span><b>Strength:</b> double progression &mdash; once you hit the top of a rep range for all sets with good form, add weight and drop back to the bottom of the range.</span><span class="dose"></span></div>
+      <div class="exrow"><span><b>Flexibility:</b> extend holds from 30 sec toward 45&ndash;60 sec before adding new stretches.</span><span class="dose"></span></div>
+      <div class="exrow"><span><b>Frequency:</b> only add a 4th strength day after 8&ndash;12 consistent weeks at the base schedule.</span><span class="dose"></span></div>
+    </div>
+  </section>
+
+  <section id="tactics">
+    <p class="kicker">Making it stick</p>
+    <h2>The habit-lock tactics behind the plan</h2>
+    <div class="tactics">
+      <div class="tactic"><div class="t">Stack it</div><p>Attach the session to something you already do daily &mdash; right after coffee, right after brushing teeth. The existing habit is the trigger.</p></div>
+      <div class="tactic"><div class="t">Fix the window</div><p>Same time slot every day, even on weekends. A consistent window beats a "whenever I have time" approach.</p></div>
+      <div class="tactic"><div class="t">Track pass/fail</div><p>Log "did it" or "didn't," not performance. A visible streak (paper X's or the Streaks app) is the whole system.</p></div>
+      <div class="tactic"><div class="t">Never miss twice</div><p>One skipped day is an accident. Two in a row is the start of a new, worse habit &mdash; protect the very next day above all else.</p></div>
+      <div class="tactic"><div class="t">Stage the environment</div><p>Clothes out, mat unrolled, the night before. Removing friction matters more than motivation ever will.</p></div>
+      <div class="tactic"><div class="t">Have a minimum version</div><p>On the worst days, still do the anchor at 20% effort. Showing up preserves the streak; the workout quality can wait.</p></div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <p class="kicker">Start today</p>
+    <h2>Setup checklist</h2>
+    <ul class="checklist">
+      <li><span class="box"></span><span>Pick your daily 10-minute anchor and the routine it stacks onto.</span></li>
+      <li><span class="box"></span><span>Choose Path A, Path B, or the from-scratch plan &mdash; don't mix decisions later, just pick one now.</span></li>
+      <li><span class="box"></span><span>Install Streaks, or open Apple Fitness+ and queue the first program.</span></li>
+      <li><span class="box"></span><span>Lay out tomorrow's workout clothes and mat tonight.</span></li>
+      <li><span class="box"></span><span>Calendar-block the Phase 2 weekly grid now, so week 4 isn't a decision either.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="kicker">Sources</p>
+    <ul class="sources">
+      <li><a href="https://tonal.com/blogs/all/habit-formation-strategies">Tonal &mdash; Science-Backed Strategies for Exercise Habits</a></li>
+      <li><a href="https://odin.fitness/blog/build-workout-habit-that-sticks">Odin Fitness &mdash; How to Build a Workout Habit That Sticks</a></li>
+      <li><a href="https://theconversation.com/new-research-shows-how-long-hard-and-often-you-need-to-stretch-to-improve-your-flexibility-242488">The Conversation &mdash; How Long, Hard and Often You Need to Stretch</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/39614059/">PubMed &mdash; Optimising the Dose of Static Stretching (Meta-analysis)</a></li>
+      <li><a href="https://www.hubermanlab.com/newsletter/stretching-protocols-to-increase-flexibility-and-support-general-health">Huberman Lab &mdash; Stretching Protocols for Flexibility</a></li>
+      <li><a href="https://acsm.org/resistance-training-guidelines-update-2026/">ACSM &mdash; 2026 Resistance Training Guidelines</a></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6081873/">NCBI &mdash; Weekly Training Frequency Effects on Strength Gain</a></li>
+      <li><a href="https://www.apple.com/apple-fitness-plus/">Apple &mdash; Fitness+</a></li>
+      <li><a href="https://www.tomsguide.com/wellness/fitness/looking-to-get-fit-in-2026-apple-fitness-plus-has-four-new-training-programs-to-help-you-get-started">Tom's Guide &mdash; Apple Fitness+ 2026 Training Programs</a></li>
+      <li><a href="https://www.autonomous.ai/ourblog/fitbod-app-review">Autonomous &mdash; Fitbod App Review 2026</a></li>
+      <li><a href="https://www.sensai.fit/blog/best-ai-fitness-apps-2026-fitbod-freeletics-future-trainiac-alternatives">SensAI &mdash; Best AI Fitness Apps 2026</a></li>
+      <li><a href="https://thesweetsetup.com/apps/best-habit-tracking-app-ios/">The Sweet Setup &mdash; Best Habit Tracking App for iOS</a></li>
+    </ul>
+    <p class="note">Prices and program names reflect August 2026 listings and may change. This plan is general guidance, not medical advice &mdash; check with a doctor or physical therapist before starting if you have an injury or condition.</p>
+  </footer>
+</div>
